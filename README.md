@@ -2,14 +2,15 @@
 
 ## 1. Sobre o projeto
 
-O **Plantário** é uma API REST desenvolvida para registrar e acompanhar o crescimento de plantas.
+O Plantário é uma aplicação desenvolvida para registrar e acompanhar o crescimento e os cuidados de plantas.
 
-O sistema permite cadastrar plantas, consultar informações, atualizar dados e excluir registros. Também permite registrar informações sobre o crescimento de cada planta, como data do registro, altura e descrição.
+O sistema permite cadastrar plantas, consultar informações, atualizar dados e excluir registros. Também possibilita acompanhar o desenvolvimento de cada planta por meio de registros de crescimento e manter um histórico dos cuidados realizados.
 
-O objetivo é facilitar o acompanhamento do desenvolvimento das plantas por meio de uma aplicação organizada e com persistência de dados.
+O projeto é composto por uma API REST e uma interface web para interação com o usuário.
 
 ## 2. Tecnologias utilizadas
 
+**Backend:**
 - Python
 - FastAPI
 - SQLAlchemy
@@ -17,11 +18,16 @@ O objetivo é facilitar o acompanhamento do desenvolvimento das plantas por meio
 - Pydantic
 - Uvicorn
 
+**Frontend:**
+- HTML5
+- CSS3
+- JavaScript
+
 ## 3. Estrutura do banco de dados
 
 O sistema utiliza SQLite para armazenar os dados.
 
-Atualmente, possui dois modelos principais:
+Atualmente, possui três modelos principais:
 
 ### Planta
 
@@ -43,7 +49,17 @@ Armazena os registros de desenvolvimento de cada planta:
 - `descricao`: descrição do desenvolvimento;
 - `planta_id`: identificador da planta relacionada.
 
-Uma planta pode possuir vários registros de crescimento. O relacionamento é de um para muitos.
+### Cuidado
+
+Armazena os cuidados realizados em cada planta:
+
+- `id_cuidado`: identificador do cuidado;
+- `tipo`: tipo de cuidado realizado;
+- `descricao`: descrição do cuidado;
+- `data_cuidado`: data em que o cuidado foi realizado;
+- `planta_id`: identificador da planta relacionada.
+
+Uma planta pode possuir vários registros de crescimento e vários cuidados.
 
 ## 4. Funcionalidades da API
 
@@ -61,11 +77,21 @@ Uma planta pode possuir vários registros de crescimento. O relacionamento é de
 
 | Método | Rota | Descrição |
 |---|---|---|
-| POST | `/plantas/{planta_id}/registros` | Cadastrar um registro de crescimento |
-| GET | `/plantas/{planta_id}/registros` | Listar os registros de uma planta |
+| POST | `/plantas/{planta_id}/registros` | Cadastrar um registro |
+| GET | `/plantas/{planta_id}/registros` | Listar registros de uma planta |
 | GET | `/plantas/{planta_id}/registros/{registro_id}` | Consultar um registro |
 | PUT | `/plantas/{planta_id}/registros/{registro_id}` | Atualizar um registro |
 | DELETE | `/plantas/{planta_id}/registros/{registro_id}` | Excluir um registro |
+
+### Cuidados com as plantas
+
+| Método | Rota | Descrição |
+|---|---|---|
+| POST | `/plantas/{planta_id}/cuidados` | Cadastrar um cuidado |
+| GET | `/plantas/{planta_id}/cuidados` | Listar cuidados de uma planta |
+| GET | `/plantas/{planta_id}/cuidados/{cuidado_id}` | Consultar um cuidado |
+| PUT | `/plantas/{planta_id}/cuidados/{cuidado_id}` | Atualizar um cuidado |
+| DELETE | `/plantas/{planta_id}/cuidados/{cuidado_id}` | Excluir um cuidado |
 
 ## 5. Validações e regras de negócio
 
@@ -78,7 +104,9 @@ Entre elas:
 - A data do registro de crescimento não pode ser futura;
 - A altura não pode ser negativa;
 - A descrição do registro não pode ficar vazia;
-- Não é permitido cadastrar um registro de crescimento com data anterior à data de plantio da planta.
+- Não é permitido cadastrar um registro de crescimento com data anterior à data de plantio da planta;
+- A data do cuidado não pode ser futura;
+- Os campos de texto obrigatórios dos cuidados não podem ficar vazios.
 
 Quando uma planta ou um registro não é encontrado, a API retorna uma resposta de erro HTTP 404.
 
@@ -106,13 +134,29 @@ Os parâmetros disponíveis são:
 | `Pagina_Consulta` | Define a página consultada |
 | `Limite_de_plantas` | Define a quantidade de plantas por página |
 
-## 7. Banco de dados e persistência
+## 7. Interface web
+
+O projeto possui uma interface desenvolvida com HTML, CSS e JavaScript.
+
+A interface permite:
+
+- Cadastrar novas plantas;
+- Visualizar as plantas cadastradas;
+- Editar e excluir plantas;
+- Consultar os registros de crescimento;
+- Cadastrar, editar e excluir registros de crescimento;
+- Consultar os cuidados realizados;
+- Cadastrar, editar e excluir cuidados.
+
+A comunicação entre a interface e a API é realizada por meio de requisições HTTP utilizando JavaScript (`fetch`).
+
+## 8. Banco de dados e persistência
 
 O projeto utiliza SQLite para armazenar os dados.
 
 A conexão com o banco é realizada por meio do SQLAlchemy. Dessa forma, os registros permanecem armazenados mesmo após o encerramento e a reinicialização do servidor.
 
-## 8. Como executar o projeto
+## 9. Como executar o projeto
 
 ### Pré-requisitos
 
@@ -157,7 +201,19 @@ Inicie o servidor:
 uvicorn main:app --reload
 ```
 
-## 9. Documentação da API
+### Acessando a interface
+
+Com o servidor da API em execução, abra o arquivo `frontend/index.html` em um navegador.
+
+O frontend está configurado para realizar requisições à API no endereço:
+
+```text
+http://127.0.0.1:8000
+```
+
+Caso o navegador bloqueie as requisições por CORS, será necessário configurar a permissão de origem correspondente no backend.
+
+## 10. Documentação da API
 
 Após iniciar o servidor, a documentação interativa pode ser acessada pelo endereço:
 
@@ -167,14 +223,36 @@ http://127.0.0.1:8000/docs
 
 Nela é possível visualizar as rotas, consultar os parâmetros e testar as operações da API.
 
-## 10. Estrutura dos arquivos
+## 11. Estrutura dos arquivos
+
+```text
+Plantario/
+│
+├── frontend/
+│   ├── index.html
+│   ├── style.css
+│   └── script.js
+│
+├── database.py
+├── main.py
+├── models.py
+├── schemas.py
+├── plantario.db
+├── README.md
+└── LICENSE
+```
+
+### Descrição dos arquivos
 
 - `main.py`: implementação da API e suas rotas;
 - `models.py`: modelos e relacionamentos do banco de dados;
 - `schemas.py`: estruturas e validações dos dados;
 - `database.py`: configuração da conexão com o banco de dados;
+- `frontend/index.html`: estrutura da interface;
+- `frontend/style.css`: estilos visuais da interface;
+- `frontend/script.js`: funcionalidades e comunicação com a API;
 - `plantario.db`: banco de dados SQLite.
 
 ---
 
-**Projeto acadêmico — Sistemas de Informação.**
+Projeto acadêmico — Sistemas de Informação.
