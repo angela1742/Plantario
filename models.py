@@ -28,3 +28,19 @@ class RegistroCrescimento(Base):
 
     planta = relationship("Planta", backref=backref("registros", cascade="all, delete-orphan"))
 
+class Cuidado(Base):
+    __tablename__ = "Cuidados"
+
+    id_cuidado = Column(Integer, primary_key=True, index=True)
+    tipo = Column(String, nullable=False)
+    descricao = Column(String, nullable=False)
+    data_cuidado = Column(Date, nullable=False)
+
+    planta_id = Column(
+        Integer,
+        ForeignKey("Plantas.id"),
+        nullable=False
+    )
+
+    planta = relationship("Planta", backref="cuidados")
+

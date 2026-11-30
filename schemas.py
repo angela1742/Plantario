@@ -73,3 +73,51 @@ class RegistroCrescimentoAtualizar(BaseModel):
                 "A data do registro não pode estar no futuro."
             )
         return valor
+
+class CuidadoCreate(BaseModel):
+    tipo: str
+    descricao: str
+    data_cuidado: date
+    planta_id: int
+
+    @field_validator("tipo", "descricao")
+    @classmethod
+    def validar_textos_obrigatorios(cls, valor):
+        if not valor.strip():
+            raise ValueError(
+                "Este campo não pode estar vazio."
+            )
+        return valor
+
+    @field_validator("data_cuidado")
+    @classmethod
+    def validar_data_cuidado(cls, valor):
+        if valor > date.today():
+            raise ValueError(
+                "A data do cuidado não pode estar no futuro."
+            )
+        return valor
+
+
+class CuidadoAtualizar(BaseModel):
+    tipo: str
+    descricao: str
+    data_cuidado: date
+
+    @field_validator("tipo", "descricao")
+    @classmethod
+    def validar_textos_obrigatorios(cls, valor):
+        if not valor.strip():
+            raise ValueError(
+                "Este campo não pode estar vazio."
+            )
+        return valor
+
+    @field_validator("data_cuidado")
+    @classmethod
+    def validar_data_cuidado(cls, valor):
+        if valor > date.today():
+            raise ValueError(
+                "A data do cuidado não pode estar no futuro."
+            )
+        return valor

@@ -1,0 +1,193 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f7f0;
+    color: #2d3b2d;
+}
+
+header {
+    background-color: #315c3b;
+    color: white;
+    padding: 30px 8%;
+}
+
+header h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: #e0ebdf;
+}
+
+main {
+    width: 85%;
+    max-width: 1100px;
+    margin: 40px auto;
+}
+
+/* Seções principais */
+
+.inicio,
+#cadastro,
+#plantas,
+#registros,
+#cuidados {
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    margin-bottom: 35px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+}
+
+/* Títulos */
+
+.inicio h2,
+#cadastro h2,
+#plantas h2,
+#registros h2,
+#registros h3,
+#cuidados h2,
+#cuidados h3 {
+    color: #315c3b;
+    margin-bottom: 20px;
+}
+
+.inicio p {
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+/* Botões */
+
+button {
+    background-color: #477c50;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    background-color: #315c3b;
+}
+
+/* Formulários */
+
+#formPlanta,
+#formRegistro,
+#formCuidado {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#formPlanta label,
+#formRegistro label,
+#formCuidado label {
+    font-weight: bold;
+}
+
+#formPlanta input,
+#formRegistro input,
+#formRegistro textarea,
+#formCuidado input,
+#formCuidado textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #ccd8ca;
+    border-radius: 6px;
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+#formRegistro textarea,
+#formCuidado textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+/* Mensagens */
+
+#mensagemCadastro,
+#mensagemRegistro,
+#mensagemCuidado {
+    margin-top: 15px;
+}
+
+/* Listas */
+
+#listaPlantas,
+#listaRegistros,
+#listaCuidados {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+#listaPlantas {
+    min-height: 100px;
+}
+
+#listaRegistros,
+#listaCuidados {
+    margin-bottom: 30px;
+}
+
+/* Cartões de plantas, registros e cuidados */
+
+.card-planta {
+    background-color: #f8fbf6;
+    border: 1px solid #dce8d9;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.card-planta h3 {
+    color: #315c3b;
+    margin-bottom: 15px;
+}
+
+.card-planta p {
+    margin-bottom: 10px;
+    color: #526052;
+    font-size: 14px;
+}
+
+.card-planta button {
+    margin-top: 12px;
+    margin-right: 5px;
+}
+
+/* Responsividade */
+
+@media (max-width: 600px) {
+    main {
+        width: 92%;
+    }
+
+    .inicio,
+    #cadastro,
+    #plantas,
+    #registros,
+    #cuidados {
+        padding: 25px;
+    }
+
+    header {
+        padding: 25px 5%;
+    }
+
+    .card-planta button {
+        width: 100%;
+        margin-right: 0;
+    }
+}

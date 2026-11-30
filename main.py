@@ -410,3 +410,178 @@ def excluir_registro(
     }
 
 
+@app.post(
+    "/plantas/{planta_id}/cuidados",
+    status_code=status.HTTP_201_CREATED
+)
+def cadastrar_cuidado(
+    planta_id: int,
+    dados: schemas.CuidadoCreate,
+    banco: Session = Depends(obter_banco)
+):
+    planta = banco.query(models.Planta).filter(
+        models.Planta.id == planta_id
+    ).first()
+
+    if planta is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Planta não encontrada."
+        )
+
+    novo_cuidado = models.Cuidado(
+        tipo=dados.tipo,
+        descricao=dados.descricao,
+        data_cuidado=dados.data_cuidado,
+        planta_id=planta_id
+    )
+
+    banco.add(novo_cuidado)
+    banco.commit()
+    banco.refresh(novo_cuidado)
+
+    return {
+        "mensagem": "Cuidado cadastrado com sucesso!",
+        "id_cuidado": novo_cuidado.id_cuidado,
+        "tipo": novo_cuidado.tipo,
+        "descricao": novo_cuidado.descricao,
+        "data_cuidado": novo_cuidado.data_cuidado,
+        "planta_id": novo_cuidado.planta_id
+    }
+
+
+@app.get("/plantas/{planta_id}/cuidados")
+def listar_cuidados(
+    planta_id: int,
+    banco: Session = Depends(obter_banco)
+):
+    planta = banco.query(models.Planta).filter(
+        models.Planta.id == planta_id
+    ).first()
+
+    if planta is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Planta não encontrada."
+        )
+
+    cuidados = banco.query(models.Cuidado).filter(
+        models.Cuidado.planta_id == planta_id
+    ).all()
+
+    return cuidados
+
+
+@app.get("/plantas/{planta_id}/cuidados/{cuidado_id}")
+def buscar_cuidado(
+    planta_id: int,
+    cuidado_id: int,
+    banco: Session = Depends(obter_banco)
+):
+    planta = banco.query(models.Planta).filter(
+        models.Planta.id == planta_id
+    ).first()
+
+    if planta is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Planta não encontrada."
+        )
+
+    cuidado = banco.query(models.Cuidado).filter(
+        models.Cuidado.id_cuidado == cuidado_id,
+        models.Cuidado.planta_id == planta_id
+    ).first()
+
+    if cuidado is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Cuidado não encontrado para esta planta."
+        )
+
+    return cuidado
+
+
+@app.put("/plantas/{planta_id}/cuidados/{cuidado_id}")
+def atualizar_cuidado(
+    planta_id: int,
+    cuidado_id: int,
+    dados: schemas.CuidadoAtualizar,
+    banco: Session = Depends(obter_banco)
+):
+    planta = banco.query(models.Planta).filter(
+        models.Planta.id == planta_id
+    ).first()
+
+    if planta is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Planta não encontrada."
+        )
+
+    cuidado = banco.query(models.Cuidado).filter(
+        models.Cuidado.id_cuidado == cuidado_id,
+        models.Cuidado.planta_id == planta_id
+    ).first()
+
+    if cuidado is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Cuidado não encontrado para esta planta."
+        )
+
+    cuidado.tipo = dados.tipo
+    cuidado.descricao = dados.descricao
+    cuidado.data_cuidado = dados.data_cuidado
+
+    banco.commit()
+    banco.refresh(cuidado)
+
+    return {
+        "mensagem": "Cuidado atualizado com sucesso!",
+        "id_cuidado": cuidado.id_cuidado,
+        "tipo": cuidado.tipo,
+        "descricao": cuidado.descricao,
+        "data_cuidado": cuidado.data_cuidado,
+        "planta_id": cuidado.planta_id
+    }
+
+
+@app.delete("/plantas/{planta_id}/cuidados/{cuidado_id}")
+def excluir_cuidado(
+    planta_id: int,
+    cuidado_id: int,
+    banco: Session = Depends(obter_banco)
+):
+    planta = banco.query(models.Planta).filter(
+        models.Planta.id == planta_id
+    ).first()
+
+    if planta is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Planta não encontrada."
+        )
+
+    cuidado = banco.query(models.Cuidado).filter(
+        models.Cuidado.id_cuidado == cuidado_id,
+        models.Cuidado.planta_id == planta_id
+    ).first()
+
+    if cuidado is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Cuidado não encontrado para esta planta."
+        )
+
+    banco.delete(cuidado)
+    banco.commit()
+
+    return {
+        "mensagem": "Cuidado excluído com sucesso!",
+        "id_cuidado": cuidado_id,
+        "planta_id": planta_id
+    }
+
+
+
