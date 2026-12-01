@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Plantário</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>🌱 Plantário</h1>
+        <p>Cuide das suas plantas e acompanhe seu crescimento.</p>
+    </header>
+
+    <main>
+
+        <section class="inicio">
+            <h2>Bem-vindo ao Plantário!</h2>
+
+            <p>
+                Gerencie suas plantas e acompanhe seus registros de crescimento.
+            </p>
+
+            <button id="btnPlantas">Minhas plantas</button>
+        </section>
+
+
+        <section id="cadastro">
+
+            <h2>Cadastrar nova planta</h2>
+
+            <form id="formPlanta">
+
+                <label for="nome">Nome da planta:</label>
+                <input type="text" id="nome" required>
+
+                <label for="especie">Espécie:</label>
+                <input type="text" id="especie" required>
+
+                <label for="data_plantio">Data de plantio:</label>
+                <input type="date" id="data_plantio" required>
+
+                <label for="local">Local:</label>
+                <input type="text" id="local" required>
+
+                <button type="submit">Cadastrar planta</button>
+
+            </form>
+
+            <p id="mensagemCadastro"></p>
+
+        </section>
+
+
+        <section id="plantas">
+
+            <h2>Minhas plantas</h2>
+
+            <div id="listaPlantas">
+                <p>Carregando plantas...</p>
+            </div>
+
+        </section>
+
+
+        <section id="registros">
+
+            <h2>Registros de crescimento</h2>
+
+            <div id="listaRegistros">
+                <p>Selecione uma planta para consultar seus registros.</p>
+            </div>
+
+            <h3>Novo registro</h3>
+
+            <form id="formRegistro">
+
+                <label for="planta_id">ID da planta:</label>
+                <input type="number" id="planta_id" required min="1">
+
+                <label for="data_registro">Data do registro:</label>
+                <input type="date" id="data_registro" required>
+
+                <label for="altura">Altura (cm):</label>
+                <input type="number" id="altura" min="0">
+
+                <label for="descricao">Descrição:</label>
+                <textarea id="descricao" required></textarea>
+
+                <button type="submit">Cadastrar registro</button>
+
+            </form>
+
+            <p id="mensagemRegistro"></p>
+
+        </section>
+
+
+        <section id="cuidados">
+
+            <h2>Cuidados com as plantas</h2>
+
+            <div id="listaCuidados">
+                <p>Selecione uma planta para consultar seus cuidados.</p>
+            </div>
+
+            <h3>Novo cuidado</h3>
+
+            <form id="formCuidado">
+
+                <label for="planta_cuidado_id">ID da planta:</label>
+                <input type="number" id="planta_cuidado_id" required min="1">
+
+                <label for="tipo">Tipo de cuidado:</label>
+                <input type="text" id="tipo" required>
+
+                <label for="data_cuidado">Data do cuidado:</label>
+                <input type="date" id="data_cuidado" required>
+
+                <label for="descricao_cuidado">Descrição:</label>
+                <textarea id="descricao_cuidado" required></textarea>
+
+                <button type="submit">Cadastrar cuidado</button>
+
+            </form>
+
+            <p id="mensagemCuidado"></p>
+
+        </section>
+
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
