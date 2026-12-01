@@ -46,7 +46,7 @@ main {
     box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
 }
 
-/* Títulos */
+
 
 .inicio h2,
 #cadastro h2,
@@ -64,7 +64,7 @@ main {
     line-height: 1.6;
 }
 
-/* Botões */
+
 
 button {
     background-color: #477c50;
@@ -80,7 +80,7 @@ button:hover {
     background-color: #315c3b;
 }
 
-/* Formulários */
+
 
 #formPlanta,
 #formRegistro,
@@ -115,7 +115,7 @@ button:hover {
     resize: vertical;
 }
 
-/* Mensagens */
+
 
 #mensagemCadastro,
 #mensagemRegistro,
@@ -123,7 +123,7 @@ button:hover {
     margin-top: 15px;
 }
 
-/* Listas */
+
 
 #listaPlantas,
 #listaRegistros,
@@ -167,7 +167,7 @@ button:hover {
     margin-right: 5px;
 }
 
-/* Responsividade */
+
 
 @media (max-width: 600px) {
     main {
