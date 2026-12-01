@@ -1,7 +1,7 @@
-from sqlalchemy import Column, Integer, String, Date
+
+from sqlalchemy import Column, Integer, String, Date, ForeignKey
+from sqlalchemy.orm import relationship
 from database import Base
-from sqlalchemy import ForeignKey
-from sqlalchemy.orm import relationship, backref
 
 
 class Planta(Base):
@@ -15,13 +15,13 @@ class Planta(Base):
 
     registros = relationship(
         "RegistroCrescimento",
-        backref="planta",
+        back_populates="planta",
         cascade="all, delete-orphan"
     )
 
     cuidados = relationship(
         "Cuidado",
-        backref="planta",
+        back_populates="planta",
         cascade="all, delete-orphan"
     )
 
@@ -40,6 +40,11 @@ class RegistroCrescimento(Base):
         primary_key=True
     )
 
+    planta = relationship(
+        "Planta",
+        back_populates="registros"
+    )
+
 
 class Cuidado(Base):
     __tablename__ = "Cuidados"
@@ -55,5 +60,7 @@ class Cuidado(Base):
         nullable=False
     )
 
-    planta = relationship("Planta", backref="cuidados")
-
+    planta = relationship(
+        "Planta",
+        back_populates="cuidados"
+    )
