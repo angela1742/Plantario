@@ -8,7 +8,7 @@ btnPlantas.addEventListener("click", function() {
     });
 });
 
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = "https://plantario-api-jrce.onrender.com";
 
 async function carregarPlantas() {
     const lista = document.getElementById("listaPlantas");
@@ -285,6 +285,7 @@ formRegistro.addEventListener("submit", async function(event) {
     const plantaId = document.getElementById("planta_id").value;
 
     const registro = {
+        planta_id: Number(plantaId),
         data_registro: document.getElementById("data_registro").value,
         altura: document.getElementById("altura").value
             ? Number(document.getElementById("altura").value)
@@ -380,6 +381,7 @@ async function editarRegistro(plantaId, registroId) {
 }
 
 
+
 const formCuidado = document.getElementById("formCuidado");
 
 formCuidado.addEventListener("submit", async function(event) {
@@ -388,6 +390,7 @@ formCuidado.addEventListener("submit", async function(event) {
     const plantaId = document.getElementById("planta_cuidado_id").value;
 
     const cuidado = {
+        planta_id: Number(plantaId),
         tipo: document.getElementById("tipo").value,
         descricao: document.getElementById("descricao_cuidado").value,
         data_cuidado: document.getElementById("data_cuidado").value
@@ -410,8 +413,12 @@ formCuidado.addEventListener("submit", async function(event) {
         const dados = await resposta.json();
 
         if (!resposta.ok) {
+            const detalhes = Array.isArray(dados.detail)
+                ? dados.detail.map(item => item.msg).join(" ")
+                : dados.detail;
+
             throw new Error(
-                dados.detail || "Erro ao cadastrar cuidado."
+                detalhes || "Erro ao cadastrar cuidado."
             );
         }
 
@@ -427,6 +434,7 @@ formCuidado.addEventListener("submit", async function(event) {
         mensagem.style.color = "red";
     }
 });
+
 
 
 async function carregarCuidados(plantaId) {
