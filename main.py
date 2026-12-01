@@ -1,13 +1,25 @@
+
 from fastapi import FastAPI, Depends, HTTPException, status, Query
 from sqlalchemy.orm import Session
 
 from database import engine, Base, SessionLocal
 import models
 import schemas
-
-Base.metadata.create_all(bind=engine)
+from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI()
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "https://angela1742.github.io"
+    ],
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+Base.metadata.create_all(bind=engine)
 
 
 def obter_banco():
@@ -35,7 +47,6 @@ def cadastrar_planta(
         local=planta.local
     )
 
-
     banco.add(nova_planta)
     banco.commit()
     banco.refresh(nova_planta)
@@ -48,8 +59,6 @@ def cadastrar_planta(
         "data_plantio": nova_planta.data_plantio,
         "local": nova_planta.local
     }
-
-
 
 
 @app.get("/plantas")
@@ -70,10 +79,17 @@ def listar_plantas(
         default="Crescente",
         description="ordenar: Crescente ou Decrescente."
     ),
-    Pagina_Consulta: int = Query(default=1, ge=1,
-        description="Escolha a pagina de consulta"),
-    Limite_de_plantas: int = Query(default=10, ge=1, le=100,
-        description="Escolha o limite de plantas, mínimo: 1, máximo: 100, padrão: 10"),
+    Pagina_Consulta: int = Query(
+        default=1,
+        ge=1,
+        description="Escolha a pagina de consulta"
+    ),
+    Limite_de_plantas: int = Query(
+        default=10,
+        ge=1,
+        le=100,
+        description="Escolha o limite de plantas, mínimo: 1, máximo: 100, padrão: 10"
+    ),
     banco: Session = Depends(obter_banco)
 ):
     consulta = banco.query(models.Planta)
@@ -136,6 +152,7 @@ def listar_plantas(
         "plantas": plantas
     }
 
+
 @app.get("/plantas/{planta_id}")
 def buscar_planta(
     planta_id: int,
@@ -147,11 +164,12 @@ def buscar_planta(
 
     if planta is None:
         raise HTTPException(
-        status_code=404,
-        detail="Planta não encontrada."
-    )
+            status_code=404,
+            detail="Planta não encontrada."
+        )
 
     return planta
+
 
 @app.put("/plantas/{planta_id}")
 def atualizar_planta(
@@ -186,6 +204,7 @@ def atualizar_planta(
         "local": planta.local
     }
 
+
 @app.delete("/plantas/{planta_id}")
 def excluir_planta(
     planta_id: int,
@@ -209,7 +228,10 @@ def excluir_planta(
     }
 
 
-@app.post("/plantas/{planta_id}/registros",status_code=status.HTTP_201_CREATED)
+@app.post(
+    "/plantas/{planta_id}/registros",
+    status_code=status.HTTP_201_CREATED
+)
 def cadastrar_registro(
     planta_id: int,
     dados: schemas.RegistroCrescimentoCreate,
@@ -227,9 +249,9 @@ def cadastrar_registro(
 
     if dados.data_registro < planta.data_plantio:
         raise HTTPException(
-        status_code=400,
-        detail="A data do registro não pode ser anterior à data de plantio da planta."
-    )
+            status_code=400,
+            detail="A data do registro não pode ser anterior à data de plantio da planta."
+        )
 
     ultimo_registro = banco.query(
         models.RegistroCrescimento
@@ -264,7 +286,6 @@ def cadastrar_registro(
         "descricao": novo_registro.descricao,
         "planta_id": novo_registro.planta_id
     }
-
 
 
 @app.get("/plantas/{planta_id}/registros/{registro_id}")
@@ -368,7 +389,6 @@ def atualizar_registro(
         "descricao": registro.descricao,
         "planta_id": registro.planta_id
     }
-
 
 
 @app.delete("/plantas/{planta_id}/registros/{registro_id}")
@@ -582,6 +602,5 @@ def excluir_cuidado(
         "id_cuidado": cuidado_id,
         "planta_id": planta_id
     }
-
 
 
